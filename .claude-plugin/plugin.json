@@ -1,0 +1,10 @@
+{
+  "name": "hiivmind-corpus-stakpak",
+  "description": "Stakpak documentation corpus - infrastructure-as-code platform documentation with intelligent navigation",
+  "version": "1.0.0",
+  "author": {
+    "name": "hiivmind"
+  },
+  "repository": "https://github.com/hiivmind/hiivmind-corpus-stakpak",
+  "keywords": ["corpus", "documentation", "stakpak", "infrastructure", "iac", "platform"]
+}
