@@ -121,9 +121,9 @@ data/
 Index entries use the format: `{source_id}:{relative_path}`
 
 Examples:
-- `stakpak-docs:reference/api.md` - Web source
-- `local:team-standards/guidelines.md` - Local uploads
-- `web:blog-posts/article.md` - Cached web content
+- `stakpak-docs:get-started/install-stakpak` - Installation guide
+- `stakpak-docs:how-it-works/rulebooks` - Rulebooks documentation
+- `stakpak-api:/v1/agents/sessions` - Agent sessions API endpoint
 
 ---
 
