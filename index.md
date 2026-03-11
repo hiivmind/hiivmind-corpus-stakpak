@@ -1,7 +1,7 @@
 # Stakpak Documentation Corpus
 
 > Sources: stakpak-docs (GitBook), stakpak-api (OpenAPI)
-> Last updated: 2025-12-23
+> Last updated: 2026-03-11
 
 ---
 
@@ -20,17 +20,17 @@ Common lookups:
 
 *Installation, setup, and initial configuration*
 
-- **Introduction** `stakpak-docs:` - Overview of Stakpak and its capabilities
-  Keywords: `intro`, `overview`, `what is stakpak`
+- **Introduction** `stakpak-docs:` - Open-source DevOps agent built in Rust for securing, deploying, and maintaining production-ready infrastructure; features sessions, rulebooks, memory, Slack integration, Warden guardrails
+  Keywords: `intro`, `overview`, `what is stakpak`, `rust`, `devops agent`
 
-- **Comparison** `stakpak-docs:get-started/comparison` - How Stakpak differs from general LLMs and coding agents; designed for operations with Rulebooks, Memory, Warden Guardrails
-  Keywords: `compare`, `vs`, `chatgpt`, `copilot`, `difference`
+- **Comparison** `stakpak-docs:get-started/comparison` - Stakpak vs ChatGPT/Gemini/Claude/Copilot (execution vs explanation); vs coding agents (ops tasks, global playbooks, async, secure by design)
+  Keywords: `compare`, `vs`, `chatgpt`, `copilot`, `gemini`, `claude`, `difference`, `coding agent`
 
 - **Install Stakpak** `stakpak-docs:get-started/install-stakpak` - Installation instructions hub
   Keywords: `install`, `setup`, `download`
 
-- **Installation on Linux** `stakpak-docs:get-started/install-stakpak/installation-on-linux` - Linux-specific installation steps
-  Keywords: `linux`, `ubuntu`, `debian`
+- **Installation on Linux** `stakpak-docs:get-started/install-stakpak/installation-on-linux` - `curl -sSL https://stakpak.dev/install.sh | sh`; supports Cloud, OSS, Hybrid, and BYOM configuration
+  Keywords: `linux`, `ubuntu`, `debian`, `curl`
 
 - **Installation on macOS** `stakpak-docs:get-started/install-stakpak/installation-on-macos` - macOS installation steps
   Keywords: `mac`, `macos`, `brew`, `homebrew`
@@ -38,11 +38,11 @@ Common lookups:
 - **Installation on Windows** `stakpak-docs:get-started/install-stakpak/installation-on-windows` - Windows installation steps
   Keywords: `windows`, `powershell`
 
-- **OSS vs Cloud vs Enterprise** `stakpak-docs:get-started/oss-vs-cloud-vs-enterprise` - Compare open source, cloud, and enterprise editions
-  Keywords: `pricing`, `editions`, `enterprise`, `oss`, `cloud`
+- **OSS vs Cloud vs Enterprise** `stakpak-docs:get-started/oss-vs-cloud-vs-enterprise` - Feature comparison table: BYOK, shared rulebooks/sessions/memories, agent recovery, Warden with Cedar policies, context management
+  Keywords: `pricing`, `editions`, `enterprise`, `oss`, `cloud`, `cedar`
 
-- **Configure Stakpak** `stakpak-docs:get-started/configure-stakpak` - Configuration for Cloud, OSS, custom models, profiles, and hybrid providers
-  Keywords: `config`, `configure`, `api key`, `profiles`, `toml`
+- **Configure Stakpak** `stakpak-docs:get-started/configure-stakpak` - Configuration for Cloud, OSS, custom models, profiles, and hybrid providers; includes full TOML config sample with profile-based settings
+  Keywords: `config`, `configure`, `api key`, `profiles`, `toml`, `config.toml`
 
 ---
 
@@ -52,11 +52,11 @@ Common lookups:
 
 ### Rulebooks
 
-- **Rulebooks Overview** `stakpak-docs:how-it-works/rulebooks` - Markdown SOPs that teach Stakpak your team's workflows; official vs custom rulebooks; toggle with CTRL+K or config.toml
-  Keywords: `rulebook`, `sop`, `procedure`, `workflow`, `standard`
+- **Rulebooks Overview** `stakpak-docs:how-it-works/rulebooks` - Markdown SOPs that teach Stakpak your team's workflows; official vs custom rulebooks; toggle with CTRL+K or config.toml; disable official with `stakpak --disable-official-rulebooks`
+  Keywords: `rulebook`, `sop`, `procedure`, `workflow`, `standard`, `ctrl+k`
 
-- **How to Write a Rulebook** `stakpak-docs:how-it-works/rulebooks/how-to-write-a-rulebook` - Guide to creating custom rulebooks
-  Keywords: `write`, `create`, `custom rulebook`
+- **How to Write a Rulebook** `stakpak-docs:how-it-works/rulebooks/how-to-write-a-rulebook` - Create via website or CLI (`stakpak rb apply`); YAML frontmatter with URI, description, tags; markdown content
+  Keywords: `write`, `create`, `custom rulebook`, `rb apply`, `uri`
 
 - **Dockerization Rulebook** `stakpak-docs:how-it-works/rulebooks/dockerization` - Official rulebook for containerizing applications
   Keywords: `docker`, `dockerfile`, `container`
@@ -70,10 +70,10 @@ Common lookups:
 - **Simple Deployment on VM** `stakpak-docs:how-it-works/rulebooks/simple-deployment-on-vm` - Rulebook for VM deployments
   Keywords: `vm`, `virtual machine`, `deploy`
 
-- **Migrating Bitnami to Bitnami Legacy** `stakpak-docs:how-it-works/rulebooks/migrating-bitnami-to-bitnami-legacy` - Migration rulebook for Bitnami charts
-  Keywords: `bitnami`, `migrate`, `helm`
+- **Migrating Bitnami to Bitnami Legacy** `stakpak-docs:how-it-works/rulebooks/migrating-bitnami-to-bitnami-legacy` - Migration from `docker.io/bitnami/` to `docker.io/bitnamilegacy/` before Aug 28, 2025 deadline; Broadcom licensing changes
+  Keywords: `bitnami`, `migrate`, `helm`, `broadcom`, `legacy`
 
-- **Next.js AWS Deployment Options** `stakpak-docs:how-it-works/rulebooks/nextjs-aws-deployment-options-comparison` - Comparison of Next.js deployment strategies on AWS
+- **Next.js AWS Deployment Options** `stakpak-docs:how-it-works/rulebooks/nextjs-aws-deployment-options-comparison` - *(Page returned 404 — may have been removed or relocated)*
   Keywords: `nextjs`, `next.js`, `aws`, `deployment`
 
 ### Agent Features
@@ -87,22 +87,22 @@ Common lookups:
 - **Shell Mode** `stakpak-docs:how-it-works/shell-mode` - Interactive terminal for commands requiring user input (sudo, passwords, confirmations); activate with $
   Keywords: `shell`, `terminal`, `interactive`, `sudo`, `password`
 
-- **Warden Guardrails** `stakpak-docs:how-it-works/warden-guardrails` - Policy enforcement blocking destructive/unauthorized operations; run with `stakpak warden`
-  Keywords: `warden`, `guardrail`, `security`, `policy`, `block`, `protect`
+- **Warden Guardrails** `stakpak-docs:how-it-works/warden-guardrails` - Deterministic policy enforcer; run with `stakpak warden`; supports mounting config and credentials as read-only volumes in sandbox
+  Keywords: `warden`, `guardrail`, `security`, `policy`, `block`, `protect`, `sandbox`
 
-- **Handling Secrets** `stakpak-docs:how-it-works/handling-secrets` - Secret substitution, secure password generation, and privacy mode for redacting sensitive data
-  Keywords: `secret`, `secrets`, `password`, `redact`, `privacy`
+- **Handling Secrets** `stakpak-docs:how-it-works/handling-secrets` - Dynamic runtime secret substitution; secure password generation; privacy mode (`--privacy-mode`) for redacting IPs and account IDs; disable with `--disable-secret-redaction`
+  Keywords: `secret`, `secrets`, `password`, `redact`, `privacy`, `privacy-mode`
 
 ### Collaboration & Integrations
 
 - **Productivity Dashboard** `stakpak-docs:how-it-works/productivity-dashboard` - Visualize impact: time saved, sessions completed, task breakdowns, trends
   Keywords: `dashboard`, `stats`, `productivity`, `metrics`, `analytics`
 
-- **Slack Integration** `stakpak-docs:how-it-works/slack-integration` - Connect GitHub and Slack for cloud cost monitoring, incident investigation, and DevOps automation
-  Keywords: `slack`, `bot`, `integration`, `notification`
+- **Slack Integration** `stakpak-docs:how-it-works/slack-integration` - Connect GitHub and Slack for cloud cost monitoring, incident investigation, and DevOps automation; requires GitHub Actions Runners setup
+  Keywords: `slack`, `bot`, `integration`, `notification`, `runner`
 
-- **Profiles** `stakpak-docs:how-it-works/profiles` - Save and switch between multiple configurations for different environments (work, personal, testing)
-  Keywords: `profile`, `profiles`, `switch`, `environment`
+- **Profiles** `stakpak-docs:how-it-works/profiles` - Save and switch between multiple configurations; create with `stakpak config`; switch with Ctrl+K; edit `~/.stakpak/config.toml`
+  Keywords: `profile`, `profiles`, `switch`, `environment`, `stakpak config`
 
 - **Agent Client Protocol (ACP)** `stakpak-docs:how-it-works/agent-client-protocol-acp` - Standardized protocol for AI agent integration with editors like Zed; enables real-time chat, code analysis, tool execution
   Keywords: `acp`, `protocol`, `zed`, `editor`, `ide`
@@ -125,8 +125,8 @@ Common lookups:
 - **Free TLS with Caddy on EC2** `stakpak-docs:tutorial/free-tls-with-caddy-web-server-on-aws-ec2-with-lets-encrypt` - Set up Caddy with automatic Let's Encrypt certificates on AWS
   Keywords: `caddy`, `tls`, `ssl`, `letsencrypt`, `ec2`
 
-- **Migrate from NGINX to Caddy** `stakpak-docs:tutorial/migrate-from-nginx-to-caddy` - Guide for migrating web server configuration
-  Keywords: `nginx`, `caddy`, `migrate`, `web server`
+- **Migrate from NGINX to Caddy** `stakpak-docs:tutorial/migrate-from-nginx-to-caddy` - Zero-downtime migration using ALB; automatic HTTPS replaces manual Certbot
+  Keywords: `nginx`, `caddy`, `migrate`, `web server`, `alb`, `zero downtime`
 
 - **Deploy OpenVPN Server on AWS** `stakpak-docs:tutorial/deploy-your-own-openvpn-server-on-aws` - Set up your own VPN server
   Keywords: `openvpn`, `vpn`, `aws`, `deploy`
@@ -143,7 +143,7 @@ Common lookups:
 - **Manage API Keys** `stakpak-docs:api/manage-api-keys` - Create and manage Stakpak API keys
   Keywords: `api key`, `api`, `key`, `token`
 
-- **API Docs** `stakpak-docs:api/api-docs` - Link to full REST API documentation at apiv2.stakpak.dev/docs
+- **API Docs** `stakpak-docs:api/api-docs` - *(Page returned 404 — may have been removed; use https://apiv2.stakpak.dev/docs directly)*
   Keywords: `api`, `rest`, `endpoint`, `reference`
 
 - **MCP Server** `stakpak-docs:api/mcp-server` - Model Context Protocol server for Terraform, Kubernetes, GitHub Actions, Dockerfile integration; repo at github.com/stakpak/mcp

@@ -17,8 +17,8 @@ sources:
     type: "web"
     base_url: "https://stakpak.gitbook.io/docs/"
     description: "Official Stakpak documentation on GitBook"
-    last_fetched_at: "2025-12-23T00:00:00Z"
-    last_indexed_at: "2025-12-23T00:00:00Z"
+    last_fetched_at: "2026-03-11T00:00:00Z"
+    last_indexed_at: "2026-03-11T00:00:00Z"
     pages:
       # Get Started
       - path: ""
@@ -106,7 +106,7 @@ sources:
     description: "Stakpak REST API documentation (OpenAPI)"
     web_output:
       base_url: "https://apiv2.stakpak.dev/docs"
-    last_indexed_at: "2025-12-23T00:00:00Z"
+    last_indexed_at: "2026-03-11T00:00:00Z"
     endpoints:
       # Account Management
       - method: "GET"
@@ -252,7 +252,7 @@ sources:
 
 index:
   format: "markdown"
-  last_updated_at: "2025-12-23T00:00:00Z"
+  last_updated_at: "2026-03-11T00:00:00Z"
 
 settings:
   include_patterns:
